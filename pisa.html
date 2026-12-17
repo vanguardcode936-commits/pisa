@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Climb the Tower of Pisa</title>
+<meta name="claude:search" content="A quiz game about the Leaning Tower of Pisa in Italy. Six general questions; each correct answer climbs the player one floor and unlocks a note with the real tower and scale model measurements, ending with a star rating. Also known as a trivia game or quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#fdf6e3;--bg2:#e7d8b8;--ink:#2b2118;--mut:#7a6a58;--card:#fffdf7;--line:#d9c9a8;--acc:#b4532a;--ok:#2f855a;--bad:#c53030;--stone:#efe3c8;--stone2:#d8c59b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1d1812;--bg2:#2c241a;--ink:#f3e9d6;--mut:#b5a58c;--card:#262016;--line:#4a3f2e;--acc:#e8875a;--ok:#68d391;--bad:#fc8181;--stone:#4a4032;--stone2:#6b5d46}}
+:root[data-theme="dark"]{--bg1:#1d1812;--bg2:#2c241a;--ink:#f3e9d6;--mut:#b5a58c;--card:#262016;--line:#4a3f2e;--acc:#e8875a;--ok:#68d391;--bad:#fc8181;--stone:#4a4032;--stone2:#6b5d46}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--bg1),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column;align-items:center;padding:16px 14px 28px;gap:12px}
+h1{margin:0;font-size:24px}
+.sub{margin:0;color:var(--mut);font-size:14px}
+.top{display:flex;gap:10px;align-items:center;width:100%;max-width:460px;justify-content:space-between;font-size:14px;color:var(--mut)}
+.bar{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .6s}
+.stage{width:100%;max-width:460px;display:flex;gap:10px;align-items:stretch}
+.tower{width:150px;flex:none;background:linear-gradient(#bfe3f5,#f6efd8);border-radius:18px;border:1px solid var(--line);overflow:hidden}
+.tower svg{width:100%;height:auto;display:block}
+.hero{transition:transform .8s cubic-bezier(.4,1.4,.5,1)}
+.card{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.q{font-size:18px;font-weight:700;line-height:1.5;margin:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+button{font:inherit;color:inherit}
+.opt{background:transparent;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;text-align:start;cursor:pointer;font-size:15px}
+.opt:active{transform:scale(.98)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.opt[disabled]{cursor:default}
+.fb{min-height:22px;font-size:14px;font-weight:600}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:700;cursor:pointer;font-size:15px}
+.notes{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.notes h2{margin:0 0 8px;font-size:16px}
+.notes ol{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.55}
+.notes li{animation:pop .5s}
+.empty{color:var(--mut);font-size:14px}
+.stars{font-size:38px;letter-spacing:4px;color:#e0a526}
+.end{text-align:center;align-items:center}
+.end h2{margin:0;font-size:22px}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.flash{animation:pop .4s}
+.num{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<h1>🗼 Climb the Tower of Pisa</h1>
+<p class="sub">Answer correctly to climb a floor and collect notes on the tower’s measurements</p>
+<div class="top"><span id="qn">Question 1/6</span><div class="bar"><i id="pb"></i></div><span id="fl">Floor 0</span></div>
+<div class="stage">
+  <div class="tower">
+    <svg viewBox="0 0 150 330" aria-label="Tower of Pisa">
+      <defs><pattern id="arch" width="14" height="50" patternUnits="userSpaceOnUse"><path d="M2 50V26a5 5 0 0 1 10 0v24z" fill="var(--stone2)"/></pattern></defs>
+      <rect y="298" width="150" height="32" fill="#7fae5a"/>
+      <g transform="rotate(3.97 75 300)">
+        <rect x="35" y="0" width="80" height="0" fill="none"/>
+        <rect x="30" y="50" width="90" height="250" fill="var(--stone)" stroke="var(--stone2)" stroke-width="2"/>
+        <rect x="30" y="50" width="90" height="250" fill="url(#arch)" opacity=".9"/>
+        <g stroke="var(--stone2)" stroke-width="3"><line x1="28" x2="122" y1="100" y2="100"/><line x1="28" x2="122" y1="150" y2="150"/><line x1="28" x2="122" y1="200" y2="200"/><line x1="28" x2="122" y1="250" y2="250"/><line x1="28" x2="122" y1="300" y2="300"/></g>
+        <rect x="42" y="14" width="66" height="36" rx="3" fill="var(--stone)" stroke="var(--stone2)" stroke-width="2"/>
+        <path d="M50 50V30a5 5 0 0 1 10 0v20zM70 50V30a5 5 0 0 1 10 0v20zM90 50V30a5 5 0 0 1 10 0v20z" fill="var(--stone2)"/>
+        <path d="M42 14L75 0l33 14z" fill="var(--acc)"/>
+        <g class="hero" id="hero" style="transform:translateY(0)"><circle cx="75" cy="284" r="9" fill="var(--acc)"/><circle cx="72" cy="282" r="1.6" fill="#fff"/><circle cx="78" cy="282" r="1.6" fill="#fff"/><path d="M71 287q4 3 8 0" stroke="#fff" stroke-width="1.5" fill="none"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+<div class="notes"><h2>📝 Notebook</h2><div class="empty" id="empty">Empty so far. Answer correctly to unlock notes.</div><ol id="nl"></ol></div>
+<script>
+var Q=[
+{q:"In which country is the Leaning Tower of Pisa?",a:"Italy",o:["France","Spain","Greece"],n:"Original height of the tower: <b class='num'>56.67 m</b> (<span class='num'>5,667 cm</span>)."},
+{q:"In which city is the tower located?",a:"Pisa",o:["Rome","Florence","Venice"],n:"Outer diameter <b class='num'>15.484 m</b>, inner diameter <b class='num'>7.368 m</b>."},
+{q:"What was the tower originally built as?",a:"A cathedral bell tower",o:["A lighthouse","A castle watchtower","A royal palace"],n:"Total surface area <b class='num'>4,359.76 m²</b> and volume <b class='num'>8,254.85 m³</b>."},
+{q:"Roughly how many degrees does the tower lean from the vertical?",a:"3.97°",o:["0.5°","12°","25°"],n:"Angle of inclination: <b class='num'>3.97°</b> from the vertical."},
+{q:"Approximately how tall is the original tower?",a:"56.67 metres",o:["30 metres","90 metres","120 metres"],n:"The model’s length scale is <b class='num'>1:200</b>, so its height is <b class='num'>28.335 cm</b>, outer diameter <b class='num'>7.742 cm</b> and inner diameter <b class='num'>3.684 cm</b>."},
+{q:"At a 1:200 scale, how tall is the model of the tower?",a:"28.335 cm",o:["5.667 cm","56.67 cm","283.35 cm"],n:"Area scale ≈ <b class='num'>1:40,000</b>, so the model’s surface area ≈ <b class='num'>1,089.94 cm²</b>; volume scale ≈ <b class='num'>1:8,000,000</b>, so its volume is <b class='num'>1,031.86 cm³</b>."}
+];
+var i=0,score=0,notes=[],hero=document.getElementById('hero'),card=document.getElementById('card');
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function prog(){document.getElementById('pb').style.width=(i/6*100)+'%';document.getElementById('qn').textContent='Question '+Math.min(i+1,6)+'/6';document.getElementById('fl').textContent='Floor '+score}
+function show(){
+  prog();var d=Q[i];
+  card.innerHTML='<p class="q flash"></p><div class="opts" id="opts"></div><div class="fb" id="fb"></div>';
+  card.querySelector('.q').textContent=d.q;
+  var box=document.getElementById('opts');
+  shuffle([d.a].concat(d.o)).forEach(function(t){
+    var b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=function(){pick(b,t)};box.appendChild(b);
+  });
+}
+function pick(b,t){
+  var d=Q[i],ok=t===d.a,fb=document.getElementById('fb');
+  document.querySelectorAll('.opt').forEach(function(x){x.disabled=true;if(x.textContent===d.a)x.classList.add('ok')});
+  if(ok){
+    score++;hero.style.transform='translateY(-'+(score*40)+'px)';
+    fb.style.color='var(--ok)';fb.textContent='Correct! You climbed a floor 🎉';
+    notes.push(d.n);addNote(d.n);
+  }else{
+    b.classList.add('bad');fb.style.color='var(--bad)';fb.textContent='Not quite. The right answer: '+d.a;
+  }
+  var nx=document.createElement('button');nx.className='btn';nx.textContent=i<5?'Next question':'See my result';
+  nx.onclick=function(){i++;i<6?show():finish()};card.appendChild(nx);
+  document.getElementById('fl').textContent='Floor '+score;
+  document.getElementById('pb').style.width=((i+1)/6*100)+'%';
+}
+function addNote(h){document.getElementById('empty').style.display='none';var li=document.createElement('li');li.innerHTML=h;document.getElementById('nl').appendChild(li)}
+function finish(){
+  prog();document.getElementById('pb').style.width='100%';
+  var st=score===6?5:score===5?4:score===4?3:score>=2?2:1;
+  var msg=['Try again, the tower is waiting!','A good start, keep climbing.','Nice! You’re close to the top.','Well done! Almost at the bells.','Excellent work!','Perfect! You reached the top of the Tower of Pisa 🔔'][score===6?5:score===5?4:score===4?3:score>=2?2:score===1?1:0];
+  card.className='card end';
+  card.innerHTML='<h2>Game over</h2><div class="stars" role="img" aria-label="'+st+' out of 5 stars">'+'★'.repeat(st)+'<span style="color:var(--line)">'+'★'.repeat(5-st)+'</span></div><p class="q" style="font-size:16px">Your score <span class="num">'+score+'/6</span><br>'+msg+'</p>';
+  var r=document.createElement('button');r.className='btn';r.textContent='Play again';r.onclick=function(){location.reload()};card.appendChild(r);
+}
+show();
+</script>
+</body>
+</html>
